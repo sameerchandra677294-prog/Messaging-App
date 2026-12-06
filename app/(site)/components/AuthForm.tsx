@@ -1,0 +1,107 @@
+"use client";
+
+import Button from "@/app/component/button";
+import Input from "@/app/component/Input/input";
+import { useCallback, useState } from "react";
+import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
+import AuthSocialButton from "./AuthSocialButton";
+import { BsGithub, BsGoogle } from "react-icons/bs";
+
+type Varient = "LOGIN" | "REGISTER";
+
+export default function AuthForm() {
+    const [varient, setVarient] = useState<Varient>("LOGIN")
+    const [isLoading, setIsLoading] = useState(false)
+
+    const toggleVariant = useCallback(() => {
+        if (varient === "LOGIN") {
+            setVarient("REGISTER")
+        } else {
+            setVarient("LOGIN")
+        }
+    }, [varient])
+
+    const { register, handleSubmit, formState: {
+        errors
+    } } = useForm<FieldValues>({
+        defaultValues: {
+            name: "",
+            email: "",
+            password: ""
+        }
+
+    })
+
+    const onSubmit: SubmitHandler<FieldValues> = (data) => {
+        setIsLoading((prev) => !prev)
+
+        if (varient === "REGISTER") {
+            //axios register
+        }
+
+        if (varient === "LOGIN") {
+            //nextAuth Signin
+        }
+    }
+
+    const socialAction = (action: string) => {
+        setIsLoading(true)
+
+        //NextAuth Social Signin
+    }
+    return (
+        <div className=" mt-8 sm:mx-auto sm:w-full sm:max-w-md">
+            <div className=" bg-white px-4 py-8 shadow sm:rounded-lg sm:px-10">
+                <form className="space-y-6" onSubmit={handleSubmit(onSubmit)}>
+                    {varient === "REGISTER" && (
+                        <Input id="name" lable="Name" register={register} errors={errors}></Input>
+                    )}
+                    <Input id="email" lable="Email" type="email" register={register} errors={errors}></Input>
+                    <Input id="password" lable="Password" type="password" register={register} errors={errors}></Input>
+                    <div>
+                        <Button
+                            type="submit"
+                            disabled={isLoading}
+                            fullWidth
+
+                        >
+                            {varient === 'LOGIN' ? "Sign In" : " Regester"}
+                        </Button>
+                    </div>
+                </form>
+                <div className="mt-6">
+                    <div className="relative">
+                        <div className="
+                        absolute
+                        inset-0
+                        flex
+                        items-center">
+                            <div className=" w-full border-t border-gray-300" />
+
+
+
+                        </div>
+                        <div className="relative flex justify-center text-sm">
+                            <span className="bg-white px-2 text-gray-500">
+                                Or Continue with
+                            </span>
+                        </div>
+                    </div>
+                    <div className="mt-6 flex gap-2">
+                        <AuthSocialButton icon={BsGithub} onClick={() => socialAction('github')} />
+                        <AuthSocialButton icon={BsGoogle} onClick={() => socialAction('google')} />
+                    </div>
+                </div>
+                <div className="flex gap-2 justify-center text-dm mt-6 px-2 text-gray-500">
+                    <div>
+                        {varient ==='LOGIN' ? 'New To Messenger?': 'Already Have An Account'}
+                    </div>
+                    <div onClick={toggleVariant}
+                    className="underline cursor-pointer">
+                        {varient ==='LOGIN' ? 'Create an Account' : 'Login'}
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
