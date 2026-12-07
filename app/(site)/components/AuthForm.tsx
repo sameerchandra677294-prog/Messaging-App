@@ -6,6 +6,10 @@ import { useCallback, useState } from "react";
 import { FieldValues, SubmitHandler, useForm } from "react-hook-form";
 import AuthSocialButton from "./AuthSocialButton";
 import { BsGithub, BsGoogle } from "react-icons/bs";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { signIn } from "next-auth/react";
+
 
 type Varient = "LOGIN" | "REGISTER";
 
@@ -36,18 +40,38 @@ export default function AuthForm() {
         setIsLoading((prev) => !prev)
 
         if (varient === "REGISTER") {
-            //axios register
+            axios.post("/api/regester",data)
+            .catch(()=> toast.error("Something went wrong"))
+            .finally(()=> setIsLoading(false))
         }
 
         if (varient === "LOGIN") {
-            //nextAuth Signin
+            signIn('credentials',{
+                ...data,
+                redirect: false
+            })
+            .then((callback)=>{
+                if(callback?.error){
+                    toast.error("Invalid Credentials")
+                }
+                if(callback?.ok && !callback?.error){
+                    toast.success("Sucess")
+                }
+            }).finally(()=> setIsLoading(false))
         }
     }
 
     const socialAction = (action: string) => {
         setIsLoading(true)
 
-        //NextAuth Social Signin
+        signIn(action,{redirect:false}).then((callback)=>{
+            if(callback?.error){
+                toast.error('Invalid Credentials')
+            }
+            if(callback?.ok && !callback?.error){
+                toast.success('Logged In')
+            }
+        }).finally(()=> setIsLoading(false))
     }
     return (
         <div className=" mt-8 sm:mx-auto sm:w-full sm:max-w-md">
