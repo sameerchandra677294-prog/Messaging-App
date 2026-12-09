@@ -1,61 +1,86 @@
-import bcrypt from "bcrypt"
-import NextAuth, {AuthOptions} from "next-auth"
-import Credentials from "next-auth/providers/credentials"
-import Github from "next-auth/providers/github"
-import Google from "next-auth/providers/google"
 
-import { PrismaAdapter } from "@next-auth/prisma-adapter"
+import bcrypt from "bcrypt";
+import NextAuth, { type AuthOptions } from "next-auth";
 
-import prisma from "@/app/lib/prisma"
+import CredentialsProvider from "next-auth/providers/credentials";
+import GithubProvider from "next-auth/providers/github";
+import GoogleProvider from "next-auth/providers/google";
 
-export const authOptions : AuthOptions = {
-    adapter : PrismaAdapter(prisma),
-    providers : [
-        Github({
-            clientId : process.env.GITHUB_ID as string,
-            clientSecret : process.env.GITHUB_SECRET as string
+import { PrismaAdapter } from "@next-auth/prisma-adapter";
+import prisma from "@/app/lib/prisma";
+
+export const authOptions: AuthOptions = {
+    adapter: PrismaAdapter(prisma),
+
+    providers: [
+        GithubProvider({
+            clientId: process.env.GITHUB_ID!,
+            clientSecret: process.env.GITHUB_SECRET!,
         }),
-        Google({
-            clientId : process.env.GOOGLE_CLIENT_ID as string,
-            clientSecret : process.env.GOOGLE_CLIENT_SECRET as string
+
+        GoogleProvider({
+            clientId: process.env.GOOGLE_CLIENT_ID!,
+            clientSecret: process.env.GOOGLE_CLIENT_SECRET!,
         }),
-        Credentials({
-            name : 'credentails',
-            credentials : {
-                email : {label: "email", type:'text'},
-                password : {label:'password', type:'password'}
+
+        CredentialsProvider({
+            name: "Credentials",
+
+            credentials: {
+                email: { label: "Email", type: "text" },
+                password: { label: "Password", type: "password" },
             },
-            async authorize(Credentials){
-                if(!Credentials?.email || !Credentials?.password){
-                    throw new Error("Invalid Credentials")
+
+            async authorize(credentials) {
+                if (
+                    !credentials?.email ||
+                    !credentials?.password
+                ) {
+                    return null;
                 }
 
                 const user = await prisma.user.findUnique({
-                    where : {
-                        email : Credentials.email
-                    }
-                })
+                    where: {
+                        email: credentials.email,
+                    },
+                });
 
-                if(!user || !user?.hashPassword){
-                    throw new Error("Invalid Credentials");
+                if (!user?.hashPassword) {
+                    return null;
                 }
 
-                const isCorrectPassword = await bcrypt.compare(Credentials.password,user.hashPassword);
+                const isCorrectPassword = await bcrypt.compare(
+                    credentials.password,
+                    user.hashPassword
+                );
 
-                if (!isCorrectPassword){
-                    throw new Error('Invalid Credentials')
+                if (!isCorrectPassword) {
+                    return null;
                 }
 
-                return user;
-            }
-        })
+                return {
+                    id: user.id,
+                    name: user.name,
+                    email: user.email,
+                    image: user.image,
+                };
+            },
+        }),
     ],
-    debug : process.env.NODE_ENV === 'development',
-    session :{
-        strategy : 'jwt'
+
+    session: {
+        strategy: "jwt",
     },
-    secret : process.env.NEXTAUTH_SECRET
+
+    pages: {
+        signIn: "/",
+    },
+
+    secret: process.env.NEXTAUTH_SECRET,
+
+    debug: process.env.NODE_ENV === "development",
 };
 
-const handler = NextAuth(authOptions)
-export {handler as GET,handler as POST}
+const handler = NextAuth(authOptions);
+
+export { handler as GET, handler as POST };
