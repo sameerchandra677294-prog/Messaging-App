@@ -7,5 +7,5 @@ export default withAuth({
 });
 
 export const config = {
-    matcher: ["/Users/:path*"],
+    matcher: ["/Users/:path*","/conversations/:path*"],
 };

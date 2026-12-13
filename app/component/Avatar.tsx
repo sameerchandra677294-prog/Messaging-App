@@ -20,7 +20,7 @@ export default function Avatar({user}:AvatarProps){
             md:w-11
             ">
                <Image alt="Avatar"
-               src={user?.image || '/Portait_Placeholder.png'}
+               src={user?.image || "/Portrait_Placeholder.png"}
                fill
                /> 
 
