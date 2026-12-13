@@ -23,7 +23,7 @@ export default function ConfirmModal({isOpen,onClose}:ConfirmModalProps){
 
     const onDelete = useCallback(()=>{
         setIsLoading(true);
-        axios.delete(`api/conversations/${conversationId}`)
+        axios.delete(`/api/conversations/${conversationId}`)
         .then(()=>{
             onClose();
             router.push('/conversations')
