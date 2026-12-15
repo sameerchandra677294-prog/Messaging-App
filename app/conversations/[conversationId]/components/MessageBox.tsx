@@ -26,7 +26,7 @@ export default function MessageBox({ data, isLast }: MessageBoxProps) {
         .map((user) => user.name).join(', ')
 
     const container = clsx(
-        "flex gap-3 p-4",
+        "flex gap-3 px-4 py-2",
         isOwn && "justify-end"
     )
 
@@ -39,8 +39,8 @@ export default function MessageBox({ data, isLast }: MessageBoxProps) {
 
     const message = clsx(
         "text-sm w-fit overflow-hidden",
-        isOwn ? 'bg-sky-500 text-white' : 'bg-gray-100',
-        data.image ? 'rounded-md p-0' : 'rounded-full py-2 px-3'
+        isOwn ? 'bg-sky-500 text-white' : 'bg-white text-slate-900 ring-1 ring-slate-200',
+        data.image ? 'rounded-xl p-0' : clsx('rounded-2xl py-2 px-3.5', isOwn ? 'rounded-br-md' : 'rounded-bl-md')
     )
 
     return (
@@ -50,7 +50,7 @@ export default function MessageBox({ data, isLast }: MessageBoxProps) {
             </div>
             <div className={body}>
                 <div className="flex items-center gap-1">
-                    <div className="text-sm text-gray-500">
+                    <div className="text-xs font-medium text-slate-500">
                         {data.sender.name}
                     </div>
                     <div className="text-xs text-gray-400">
@@ -80,7 +80,7 @@ export default function MessageBox({ data, isLast }: MessageBoxProps) {
                     </div>)}
                 </div>
                 {isLast && isOwn && seenList.length > 0 &&(
-                    <div className="test-xs font-light text-gray-500">
+                    <div className="text-xs text-slate-400">
                         {`Seen by ${seenList}`}
                     </div>
                 ) }

@@ -9,11 +9,10 @@ interface UserListProps{
 
 export default function UserList({items}: UserListProps){
     return(
-        <aside className="fixed inset-y-0 pd-20 lg:pb-0 lg:left-20 lg:w-80
-        lg:blocck overflow-y-auto border-r border-gray-200 block w-full left-0">
-            <div className="px-5">
-                <div className="flex-col">
-                    <div className=" text-2xl font-bold text-neutral-800 py-4">
+        <aside className="fixed inset-y-0 pb-20 lg:pb-0 lg:left-20 lg:w-80 lg:block overflow-y-auto border-r border-slate-200 bg-white block w-full left-0">
+            <div className="px-3">
+                <div className="flex-col px-2">
+                    <div className="text-2xl font-bold tracking-tight text-slate-900 pt-6 pb-4">
                         People
                     </div>
                 </div>

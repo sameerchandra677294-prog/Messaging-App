@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ToasterContext from "./context/toasterContext";
 import AuthContext from "./context/AuthContext";
+import ActiveStatus from "./component/ActiveStatus";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="h-full flex flex-col">
         <AuthContext>
           <ToasterContext />
+          <ActiveStatus/>
           {children}
 
         </AuthContext>

@@ -2,11 +2,15 @@
 
 import Image from "next/image"
 import { User } from "../generated/prisma"
+import useActivelist from "../hooks/UseActiveList"
 
 interface AvatarProps{
     user? : User
 }
 export default function Avatar({user}:AvatarProps){
+
+    const {members} = useActivelist()
+    const isActive = members.indexOf(user?.email!)!== -1;
     return(
         <div className="relative">
             <div className="
@@ -25,8 +29,9 @@ export default function Avatar({user}:AvatarProps){
                /> 
 
             </div>
-            <span className=" absolute block rounded-full bg-green-500 ring-2 ring-white
-            top-0 right-0 h-2 md:h-3 md:w-3"></span>
+            {isActive && (<span className=" absolute block rounded-full bg-green-500 ring-2 ring-white
+            top-0 right-0 h-2 md:h-3 md:w-3"></span>)}
+            
         </div>
     )
 }

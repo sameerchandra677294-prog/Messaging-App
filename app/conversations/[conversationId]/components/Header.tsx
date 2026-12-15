@@ -33,20 +33,7 @@ export default function Header({ conversation }: HeaderProps) {
             onClose = {()=> setDrawerOpen(false)}
         />
 
-            <div className="
-            bg-white
-            w-full
-            flex
-            border-b-[1px]
-            border-b-gray-200
-            sm:px-4
-            py-3
-            py-4
-            lg:px-6
-            justify-between
-            items-center
-            shadow-sm
-            "
+            <div className="bg-white w-full flex border-b border-slate-200 px-4 py-3 lg:px-6 justify-between items-center"
             >
                 <div className=" flex gap-3 items-center">
                     <Link className="
@@ -64,11 +51,11 @@ export default function Header({ conversation }: HeaderProps) {
                     {conversation.isGroup ? (<AvatarGroup users={conversation.users}/>) : (<Avatar user={otherUser} />)}
                     
                     <div className="flex flex-col">
-                        <div>
+                        <div className="text-sm font-semibold text-slate-900">
                             {conversation.name || otherUser?.name}
                         </div>
 
-                        <div className="text-sm font-light text-neutral-500">
+                        <div className="text-xs text-slate-500">
                             {statusText}
                         </div>
 
@@ -77,7 +64,7 @@ export default function Header({ conversation }: HeaderProps) {
                 </div>
                 <HiEllipsisHorizontal size={32}
                     onClick={() => setDrawerOpen(true)}
-                    className="text-gray-700 cursor-pointer hover:text-gray-800 transition" />
+                    className="text-slate-500 cursor-pointer hover:text-sky-600 transition" />
             </div>
         </>
 

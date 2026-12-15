@@ -17,11 +17,8 @@ export default function MobileItem({href,onClick,active,icon:Icon}:MobileItemPro
     }
     return(
         <Link onClick={onClick} href={href}
-        className={clsx(`
-                group flex gap-x-3 text-sm leading-6 font-semibold w-full
-                justify-center p-4 text-gray-500 hover:text-black hover:bg-gray-100
-            `,
-        active && 'bg-gray-100 text-black')}
+        className={clsx(`group flex gap-x-3 text-sm leading-6 font-semibold w-full justify-center p-4 text-slate-400 transition hover:text-sky-600 hover:bg-sky-50`,
+        active && 'bg-sky-50 text-sky-600')}
         >
             <Icon className = "h-6 w-6">
 

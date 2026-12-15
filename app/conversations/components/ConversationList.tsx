@@ -120,14 +120,15 @@ export default function ConversationList({ initialItems, users }: ConversationLi
              lg:block
              overflow-y-auto
              border-r
-             border-gray-200
+             border-slate-200
+             bg-white
                  `, isOpen ? 'hidden' : 'block w-full left-0')}>
-                <div className="px-5">
-                    <div className=" flex justify-between mb-4 pt-4">
-                        <div className="text-2xl font-bold text-neutral-800">
+                <div className="px-3">
+                    <div className="flex justify-between items-center mb-4 pt-6 px-2">
+                        <div className="text-2xl font-bold tracking-tight text-slate-900">
                             Messages
                         </div>
-                        <div onClick={() => setIsModalOpen(true)} className=" rounded-full p-2 bg-gray-100 text-gray-600 cursor-pointer hover:opacity-75 transition">
+                        <div onClick={() => setIsModalOpen(true)} className="rounded-full p-2 bg-sky-50 text-sky-600 cursor-pointer hover:bg-sky-100 transition">
                             <MdOutlineGroupAdd size={20} />
                         </div>
 

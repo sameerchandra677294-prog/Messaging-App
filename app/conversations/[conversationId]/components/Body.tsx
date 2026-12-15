@@ -71,7 +71,7 @@ export default function Body({ initialMessages }: BodyProps) {
     }, [messages]);
 
     return (
-        <div className="flex-1 overflow-y-auto">
+        <div className="flex-1 overflow-y-auto bg-slate-50 py-2">
             {messages.map((message, i) => (
                 <MessageBox
                     isLast={i === messages.length - 1}

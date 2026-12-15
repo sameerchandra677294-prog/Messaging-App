@@ -8,7 +8,7 @@ export async function Sidebar ({children} : {children : React.ReactNode}){
 
     return(
         
-        <div className="h-full">
+        <div className="h-full bg-white">
             <DesktopSidebar currentUser = {currentUser!}/>
             <MobileFooter/>
             <main className="lg:pl-20 h-full">

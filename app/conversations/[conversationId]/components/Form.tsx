@@ -34,14 +34,14 @@ export default function Form() {
     }
 
     return (
-        <div className=" py-4 px-4 bg-white border-t border-gray-200 flex items-center gap-2 lg:gap-4 w-full">
+        <div className="py-3 px-4 bg-white border-t border-slate-200 flex items-center gap-2 lg:gap-4 w-full">
             <CldUploadButton options={{maxFiles : 1}} onSuccess={handleUpload} uploadPreset="doklergr">
                 <HiPhoto size={30} className="text-sky-500" />
             </CldUploadButton>
 
             <form className="flex items-center gap-2 lg:gap-4 w-full " onSubmit={handleSubmit(onSubmit)}>
                 <MessageInput id="message" register={register} errors={errors} required placeholder="Write a message" />
-                <button type="submit" className="rounded-full p-2 bg-sky-500 cursor-pointer hover:bg-sky-600 transition">
+                <button type="submit" className="rounded-full p-2.5 bg-sky-500 cursor-pointer hover:bg-sky-600 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-500">
                     <HiPaperAirplane size={18} className="text-white" />
                 </button>
             </form>
