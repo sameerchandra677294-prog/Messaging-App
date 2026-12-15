@@ -1,9 +1,10 @@
 import getCurrentUser from "@/app/actions/getCurrentUser";
 import { NextResponse } from "next/server";
 import prisma from "@/app/lib/prisma";
+import { pusherServer } from "@/app/lib/pusher";
 
 export async function POST(request: Request) {
-    try{
+    try {
         const currentUser = await getCurrentUser();
         const body = await request.json();
         const {
@@ -13,37 +14,44 @@ export async function POST(request: Request) {
             members,
         } = body;
 
-        if(!currentUser?.id || !currentUser?.email){
-            return  new NextResponse("Unauthorized", {status : 401})
+        if (!currentUser?.id || !currentUser?.email) {
+            return new NextResponse("Unauthorized", { status: 401 })
         }
 
-        if(isGroup && (!members || members.length < 2 || !name)){
-            return new NextResponse("Invalid data",{status : 400})
+        if (isGroup && (!members || members.length < 2 || !name)) {
+            return new NextResponse("Invalid data", { status: 400 })
         }
 
-        if(isGroup){
+        if (isGroup) {
             const newConverstaion = await prisma.conversation.create({
-                data : {
+                data: {
                     name,
                     isGroup,
-                    users:{
-                        connect : [
+                    users: {
+                        connect: [
                             ...members.map((member: { value: string }) => ({
                                 id: member.value
                             })),
-                        {
-                            id : currentUser.id
-                        }
-                        
+                            {
+                                id: currentUser.id
+                            }
+
                         ]
                     }
                 },
-                include : {
-                    users : true
+                include: {
+                    users: true
                 }
             });
 
-            return  NextResponse.json(newConverstaion);
+            newConverstaion.users.forEach((user)=>{
+                if(user.email){
+                    pusherServer.trigger(user.email,'conversation:new', newConverstaion)
+                }
+            })
+
+
+            return NextResponse.json(newConverstaion);
         }
 
         const existingConversations = await prisma.conversation.findMany({
@@ -55,36 +63,46 @@ export async function POST(request: Request) {
             }
         });
 
-        const singleConversation  = existingConversations[0];
+        if (userId === currentUser.id) {
+            return new NextResponse("Invalid user", { status: 400 })
+        }
 
-        if(singleConversation){
+        const singleConversation = existingConversations[0];
+
+        if (singleConversation) {
             return NextResponse.json(singleConversation)
         }
 
         const newConverstaion = await prisma.conversation.create({
-            data : {
-                users : {
+            data: {
+                users: {
                     connect: [
                         {
-                            id : currentUser.id
+                            id: currentUser.id
                         },
                         {
-                            id : userId
+                            id: userId
                         }
                     ]
                 }
             },
-            include : {
-                users : true
+            include: {
+                users: true
             }
         });
 
+        newConverstaion.users.map((user)=>{
+            if(user.email){
+                pusherServer.trigger(user.email,"conversation:new",newConverstaion)
+            }
+        })
+
         return NextResponse.json(newConverstaion);
 
-    }catch(error:any){
+    } catch (error: any) {
         console.log("CONVERSATIONS_POST_ERROR", error);
         return NextResponse.json({
-            message : "Internal Error"
-        },{status : 500})
+            message: "Internal Error"
+        }, { status: 500 })
     }
 }

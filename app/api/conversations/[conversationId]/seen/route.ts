@@ -1,6 +1,8 @@
 import getCurrentUser from "@/app/actions/getCurrentUser"
 
 import prisma from "@/app/lib/prisma"
+import { pusherServer } from "@/app/lib/pusher"
+import { update } from "lodash"
 
 import { NextResponse } from "next/server"
 
@@ -61,6 +63,17 @@ export async function POST(request:Request, {params} : {params : Promise<Iparams
                 }
             }
         })
+
+        await pusherServer.trigger(currentUser.email, 'conversation:update',{
+            id: conversationId,
+            messages : [updateMessage]
+        });
+
+        if(lastMessage.seenIds.indexOf(currentUser.id)!== -1){
+            return NextResponse.json(conversation);
+        }
+
+        await pusherServer.trigger(conversationId!,'message:update', updateMessage)
 
         return NextResponse.json(updateMessage)
 

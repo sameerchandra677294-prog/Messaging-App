@@ -8,6 +8,7 @@ import Link from "next/link"
 import { useMemo, useState } from "react"
 import { HiChevronLeft, HiEllipsisHorizontal } from "react-icons/hi2"
 import ProfileDrawer from "./ProfileDrawer"
+import AvatarGroup from "@/app/component/AvatarGroup"
 
 interface HeaderProps {
     conversation: Conversation & { users: User[] }
@@ -60,10 +61,11 @@ export default function Header({ conversation }: HeaderProps) {
                         href="/conversations">
                         <HiChevronLeft size={32} />
                     </Link>
-                    <Avatar user={otherUser} />
+                    {conversation.isGroup ? (<AvatarGroup users={conversation.users}/>) : (<Avatar user={otherUser} />)}
+                    
                     <div className="flex flex-col">
                         <div>
-                            {conversation.name || otherUser.name}
+                            {conversation.name || otherUser?.name}
                         </div>
 
                         <div className="text-sm font-light text-neutral-500">

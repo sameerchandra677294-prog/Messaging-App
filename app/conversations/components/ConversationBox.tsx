@@ -8,6 +8,7 @@ import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import { useCallback, useMemo } from "react";
 import { format } from "date-fns";
+import AvatarGroup from "@/app/component/AvatarGroup";
 
 
 
@@ -27,7 +28,7 @@ export default function ConversationBox({data,selected}:ConversationBoxProps){
     },[data.id, router])
 
     const lastMessage = useMemo(()=>{
-        const messages = data.messages;
+        const messages = data.messages || [];
 
         return messages[messages.length-1];
 
@@ -63,18 +64,22 @@ export default function ConversationBox({data,selected}:ConversationBoxProps){
         return "Started a conversation "
     },[lastMessage])
 
+    if (!otherUser) console.log('BAD CONVERSATION', data.id, data.isGroup, data.users.map(u => u.email))
+
     return(
         <div  onClick={handleClick} className={clsx(`
             w-full relative flex items-center
             space-x-3 hover:bg-neutral-100 rounded-lg
             transition cursor-pointer p-3
-        `,selected ? 'bg-neutral-100' : 'bg-white')}>
-            <Avatar user={otherUser}/>
+             `,selected ? 'bg-neutral-100' : 'bg-white')}>
+            
+            {data.isGroup ? (<AvatarGroup users = {data.users}/>) :(<Avatar user={otherUser}/>) }
+            
             <div className=" min-w-0 flex-1">
                 <div className="focus:outline-none">
                     <div className=" flex justify-between items-center mb-1">
                         <p className="text-md font-medium text-gray-900">
-                            {data.name || otherUser.name}
+                            {data.name || otherUser?.name || 'Unknown user'}
                         </p>
                         {lastMessage?.createdAt && (
                             <p className="text-xs text-gray-400 font-light">

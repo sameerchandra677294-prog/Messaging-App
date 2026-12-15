@@ -10,6 +10,7 @@ import { IoClose, IoTrash } from "react-icons/io5"
 import Avatar from "@/app/component/Avatar";
 
 import ConfirmModal from "./ConfirmModal";
+import AvatarGroup from "@/app/component/AvatarGroup";
 
 interface ProfileDrawerProps {
     isOpen: boolean
@@ -25,12 +26,13 @@ export default function ProfileDrawer({ isOpen, onClose, data }: ProfileDrawerPr
     const[confirmOpen, setconfirmOpen] = useState(false)
 
     const joinedDate = useMemo(() => {
+        if (!otherUser?.createdAt) return ""
         return format(new Date(otherUser.createdAt), "PP")
-    }, [otherUser.createdAt])
+    }, [otherUser?.createdAt])
 
     const title = useMemo(() => {
-        return data.name || otherUser.name
-    }, [data.name, otherUser.name])
+        return data.name || otherUser?.name
+    }, [data.name, otherUser?.name])
 
     const statusText = useMemo(() => {
         if (data.isGroup) {
@@ -102,7 +104,8 @@ export default function ProfileDrawer({ isOpen, onClose, data }: ProfileDrawerPr
                                             {/* Profile header */}
                                             <div className="flex flex-col items-center bg-gradient-to-b from-sky-50 to-white px-6 pb-6 pt-8">
                                                 <div className="mb-4 rounded-full bg-white p-1.5 shadow-md ring-4 ring-sky-100">
-                                                    <Avatar user={otherUser} />
+                                                    {data.isGroup ?  (<AvatarGroup users={data.users} />) : (<Avatar user={otherUser} />) }
+                                                    
                                                 </div>
                                                 <div className="text-xl font-semibold text-gray-900">
                                                     {title}
@@ -146,13 +149,26 @@ export default function ProfileDrawer({ isOpen, onClose, data }: ProfileDrawerPr
                                             {/* Details */}
                                             <div className="flex-1 px-5 pb-8 sm:px-6">
                                                 <dl className="divide-y divide-gray-100 rounded-xl border border-gray-100 bg-white px-4 shadow-sm">
+                                                    {data.isGroup && (
+                                                        <div>
+                                                            <dt className="
+                                                                text-sm font-medium text-gray-500
+                                                                sm:w-40 sm:flex-shrink-0
+                                                            ">
+                                                                Emails
+                                                            </dt>
+                                                            <dd className=" mt-1 text-sm text-gray-900 sm:col-span-2 ">
+                                                                {data.users.map((user) => user.email).join(', ')}
+                                                            </dd>
+                                                        </div>
+                                                    )}
                                                     {!data.isGroup && (
                                                         <div className="py-4">
                                                             <dt className="text-xs font-medium uppercase tracking-wide text-gray-400">
                                                                 Email
                                                             </dt>
                                                             <dd className="mt-1 break-all text-sm text-gray-900">
-                                                                {otherUser.email}
+                                                                {otherUser?.email}
                                                             </dd>
                                                         </div>
                                                     )}

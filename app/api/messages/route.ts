@@ -3,6 +3,9 @@ import prisma from "@/app/lib/prisma";
 
 import { NextResponse } from "next/server"
 
+import { pusherClient, pusherServer } from "@/app/lib/pusher";
+
+
 export async function POST(request : Request) {
     try{
         const currentUser = await getCurrentUser();
@@ -58,7 +61,20 @@ export async function POST(request : Request) {
                     }
                 }
             }
+        });
+
+        await pusherServer.trigger(conversationId,"message:new", newMessage)
+
+        const lastmessage = updateConversation.messages[updateConversation.messages.length - 1];
+
+        updateConversation.users.map((user)=>{
+            pusherServer.trigger(user.email!, 'conversation:update',{
+                id : conversationId,
+                messages : [lastmessage]
+            })
         })
+
+        
         
         return  NextResponse.json(newMessage)
     }catch(error : any){

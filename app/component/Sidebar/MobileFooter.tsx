@@ -7,6 +7,11 @@ import MobileItem from "./MobileItem"
 export default function MobileFooter(){
     const routes = useRoutes()
     const {isOpen} = useConversation()
+
+    if (isOpen) {
+        return null;
+    }
+
     return(
         <div className="
             fixed
