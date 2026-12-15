@@ -11,6 +11,7 @@ import Avatar from "@/app/component/Avatar";
 
 import ConfirmModal from "./ConfirmModal";
 import AvatarGroup from "@/app/component/AvatarGroup";
+import useActivelist from "@/app/hooks/UseActiveList";
 
 interface ProfileDrawerProps {
     isOpen: boolean
@@ -25,6 +26,9 @@ export default function ProfileDrawer({ isOpen, onClose, data }: ProfileDrawerPr
     const otherUser = useOtherUser(data)
     const[confirmOpen, setconfirmOpen] = useState(false)
 
+    const{ members} = useActivelist()
+    const isActive = members.indexOf(otherUser?.email!) !== -1 
+
     const joinedDate = useMemo(() => {
         if (!otherUser?.createdAt) return ""
         return format(new Date(otherUser.createdAt), "PP")
@@ -38,8 +42,8 @@ export default function ProfileDrawer({ isOpen, onClose, data }: ProfileDrawerPr
         if (data.isGroup) {
             return `${data.users.length} members`
         }
-        return "Active"
-    }, [data])
+        return isActive ? 'Active' : "Offline"
+    }, [data,isActive])
 
     return (
         <>

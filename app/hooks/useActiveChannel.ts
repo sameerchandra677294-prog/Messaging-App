@@ -1,14 +1,18 @@
 import { useEffect, useState } from "react";
+import { useSession } from "next-auth/react";
 import useActivelist from "./UseActiveList";
 import { Channel, Members } from "pusher-js";
 import { pusherClient } from "../lib/pusher";
 
 export default function useActiveChannel(){
 
+    const { status } = useSession();
     const {set,add,remove} = useActivelist()
     const[activeChannel, setActivechannel] = useState<Channel | null>(null);
 
     useEffect(()=>{
+        if (status !== 'authenticated') return;
+
         let channel = activeChannel;
 
         if(!channel){
@@ -38,6 +42,6 @@ export default function useActiveChannel(){
                 setActivechannel(null);
             }
         }
-    },[activeChannel,set,add,remove])
+    },[status,activeChannel,set,add,remove])
     
 }

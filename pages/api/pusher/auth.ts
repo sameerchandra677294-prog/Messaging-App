@@ -9,7 +9,7 @@ export default async function handler (request : NextApiRequest, response : Next
     const session = await getServerSession(request,response,authOptions);
 
     if(!session?.user?.email){
-        return response.status(401)
+        return response.status(401).end()
     }
 
     const socketId = request.body.socket_id;
